@@ -52,7 +52,16 @@ export default function Footer({ darkMode }) {
                 {/* Bottom bar */}
                 <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-8 border-t border-slate-800">
                     <p className="text-slate-500 text-sm">
-                        © 2025 SwasthyaSutra. All rights reserved.
+                        © 2026 SwasthyaSutra · Built by{' '}
+                        <a
+                            href="https://sudeep-portfolio-delta.vercel.app/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="text-slate-300 hover:text-white underline underline-offset-4 transition-colors"
+                        >
+                            Sudeep Bhandari
+                        </a>{' '}
+                        &amp; Saurav Bhusal
                     </p>
                     <div className="flex items-center gap-2 text-xs text-slate-500">
                         <span className="w-2 h-2 rounded-full bg-green-400 animate-pulse" />

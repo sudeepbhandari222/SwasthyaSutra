@@ -63,4 +63,4 @@ npm run build
 
 ---
 
-Built by **Sudeep Bhandari** in collaboration with **Saurav Bhusal**.
+Built by **[Sudeep Bhandari](https://sudeep-portfolio-delta.vercel.app/)** in collaboration with **Saurav Bhusal**.

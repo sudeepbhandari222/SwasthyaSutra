@@ -1,16 +1,66 @@
-# React + Vite
+# SwasthyaSutra
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+**AI-powered smart healthcare platform for health monitoring, doctor appointments, emergency assistance, and real-time AI health insights.**
 
-Currently, two official plugins are available:
+**Live Demo:** [swasthyasutra.vercel.app](https://swasthyasutra.vercel.app)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Sanjeevan AI Chat (`SanjeevanAIChat`):** Interactive conversational health assistant for quick symptom guidance and wellness queries.
+- **Health Dashboard & Smart Devices (`Dashboard`, `SmartDevices`):** Centralized vitals overview and connected device tracking.
+- **AI Health Insights (`AIInsights`):** Automated health summaries and personalized wellness recommendations.
+- **Doctor Directory & Appointments (`DoctorDirectory`, `Appointment`):** Browse specialists and book consultations seamlessly.
+- **Emergency Support (`Emergency`):** Rapid-access emergency resources and instant AI triage shortcut.
+- **Health Articles & Auth (`Articles`, `AuthModal`, `Preloader`):** Curated medical articles, user authentication modal, and persistent dark/light theme support.
 
-## Expanding the ESLint configuration
+## Tech Stack
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+- **Frontend:** React 19, Vite
+- **Styling:** Tailwind CSS v4
+- **Animations:** Framer Motion
+
+## Project Structure
+
+```text
+src/
+├── components/
+│   ├── AIInsights.jsx
+│   ├── Appointment.jsx
+│   ├── Articles.jsx
+│   ├── AuthModal.jsx
+│   ├── Contact.jsx
+│   ├── Dashboard.jsx
+│   ├── DoctorDirectory.jsx
+│   ├── Emergency.jsx
+│   ├── Footer.jsx
+│   ├── Hero.jsx
+│   ├── Navbar.jsx
+│   ├── Preloader.jsx
+│   ├── SanjeevanAIChat.jsx
+│   ├── SmartDevices.jsx
+│   └── Stats.jsx
+├── App.jsx
+├── index.css
+└── main.jsx
+```
+
+## Run Locally
+
+```bash
+git clone https://github.com/sudeepbhandari222/SwasthyaSutra.git
+cd SwasthyaSutra
+npm install
+npm run dev
+```
+
+## Production Build
+
+```bash
+npm run build
+```
+
+---
+
+Built by **Sudeep Bhandari** in collaboration with **Saurav Bhusal**.

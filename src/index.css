@@ -183,3 +183,10 @@ body {
   opacity: 1;
   transform: translateY(0);
 }
+
+/* Click-originating theme reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

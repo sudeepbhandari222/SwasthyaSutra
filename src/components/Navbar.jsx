@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { flushSync } from 'react-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 
 const navLinks = [
@@ -19,6 +20,34 @@ export default function Navbar({ darkMode, setDarkMode, chatOpen, setChatOpen, s
         window.addEventListener('scroll', onScroll);
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
+
+    const toggleTheme = (e) => {
+        const next = !darkMode;
+        if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            setDarkMode(next);
+            return;
+        }
+        const rect = e.currentTarget.getBoundingClientRect();
+        const x = rect.left + rect.width / 2;
+        const y = rect.top + rect.height / 2;
+        const endRadius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+        const transition = document.startViewTransition(() => {
+            flushSync(() => setDarkMode(next));
+        });
+        transition.ready.then(() => {
+            document.documentElement.animate(
+                {
+                    clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${endRadius}px at ${x}px ${y}px)`],
+                },
+                {
+                    duration: 650,
+                    easing: 'cubic-bezier(0.22, 1, 0.36, 1)',
+                    pseudoElement: '::view-transition-new(root)',
+                }
+            );
+        });
+    };
 
     return (
         <header
@@ -63,8 +92,9 @@ export default function Navbar({ darkMode, setDarkMode, chatOpen, setChatOpen, s
 
                         {/* Dark mode toggle */}
                         <button
-                            onClick={() => setDarkMode(!darkMode)}
-                            className={`w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200 ${darkMode
+                            onClick={toggleTheme}
+                            aria-label="Toggle theme"
+                            className={`w-9 h-9 rounded-lg flex items-center justify-center transition-all duration-200 cursor-pointer ${darkMode
                                 ? 'bg-slate-700 text-yellow-400 hover:bg-slate-600'
                                 : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
                                 }`}

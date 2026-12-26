@@ -52,8 +52,15 @@ function DoctorCard({ doctor, index, darkMode }) {
                     <span className={`w-1.5 h-1.5 rounded-full ${doctor.available ? 'bg-green-500 status-green' : 'bg-slate-400'}`} />
                     {doctor.available ? 'Available' : 'Unavailable'}
                 </span>
-                <button className={`px-4 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 ${doctor.available
-                        ? 'bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-600/20'
+                <button
+                    onClick={() => {
+                        if (doctor.available) {
+                            document.getElementById('booking')?.scrollIntoView({ behavior: 'smooth' });
+                        }
+                    }}
+                    disabled={!doctor.available}
+                    className={`px-4 py-1.5 rounded-xl text-xs font-semibold transition-all duration-200 ${doctor.available
+                        ? 'bg-blue-600 text-white hover:bg-blue-700 shadow-md shadow-blue-600/20 cursor-pointer'
                         : darkMode ? 'bg-slate-700 text-slate-400 cursor-not-allowed' : 'bg-slate-100 text-slate-400 cursor-not-allowed'
                     }`}>
                     Book

@@ -1,19 +1,22 @@
 import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { triggerInkThemeTransition } from '../utils/inkTransition';
+import { Link, useRouter } from '../utils/router';
 
 const navLinks = [
-    { name: 'Dashboard', href: '#dashboard' },
-    { name: 'Health Pulse', href: '#health-pulse' },
-    { name: 'Devices', href: '#devices' },
-    { name: 'Booking', href: '#booking' },
-    { name: 'Articles', href: '#articles' },
-    { name: 'Contact Us', href: '#contact' },
+    { name: 'Home', to: '/' },
+    { name: 'Dashboard', to: '/dashboard' },
+    { name: 'Health Pulse', to: '/health-pulse' },
+    { name: 'Devices', to: '/devices' },
+    { name: 'Booking', to: '/booking' },
+    { name: 'Community', to: '/community' },
+    { name: 'Contact Us', to: '/contact' },
 ];
 
 export default function Navbar({ darkMode, setDarkMode, chatOpen, setChatOpen, setAuthOpen }) {
     const [scrolled, setScrolled] = useState(false);
     const [mobileOpen, setMobileOpen] = useState(false);
+    const { pathname } = useRouter();
 
     useEffect(() => {
         const onScroll = () => setScrolled(window.scrollY > 20);
@@ -37,7 +40,7 @@ export default function Navbar({ darkMode, setDarkMode, chatOpen, setChatOpen, s
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <div className="flex items-center justify-between h-16 lg:h-18">
                     {/* Logo with brand favicon */}
-                    <a href="#" className="flex items-center gap-2.5 group">
+                    <Link to="/" className="flex items-center gap-2.5 group">
                         <img
                             src={`${import.meta.env.BASE_URL}favicon.svg`}
                             alt="SwasthyaSutra Logo"
@@ -46,20 +49,25 @@ export default function Navbar({ darkMode, setDarkMode, chatOpen, setChatOpen, s
                         <span className={`font-sora font-bold text-lg tracking-tight ${darkMode ? 'text-white' : 'text-slate-900'}`}>
                             SwasthyaSutra
                         </span>
-                    </a>
+                    </Link>
 
                     {/* Desktop Nav */}
                     <nav className="hidden lg:flex items-center gap-1">
-                        {navLinks.map((link) => (
-                            <a
-                                key={link.name}
-                                href={link.href}
-                                className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 hover:bg-blue-500/10 hover:text-blue-500 ${darkMode ? 'text-slate-300' : 'text-slate-600'
-                                    }`}
-                            >
-                                {link.name}
-                            </a>
-                        ))}
+                        {navLinks.map((link) => {
+                            const isActive = pathname === link.to;
+                            return (
+                                <Link
+                                    key={link.name}
+                                    to={link.to}
+                                    className={`px-3 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${isActive
+                                        ? 'bg-blue-500/15 text-blue-500'
+                                        : `hover:bg-blue-500/10 hover:text-blue-500 ${darkMode ? 'text-slate-300' : 'text-slate-600'}`
+                                        }`}
+                                >
+                                    {link.name}
+                                </Link>
+                            );
+                        })}
                     </nav>
 
                     {/* Right Side */}
@@ -138,17 +146,22 @@ export default function Navbar({ darkMode, setDarkMode, chatOpen, setChatOpen, s
                             exit={{ opacity: 0, height: 0 }}
                             className={`lg:hidden border-t pb-4 ${darkMode ? 'border-slate-700' : 'border-slate-200'}`}
                         >
-                            {navLinks.map((link) => (
-                                <a
-                                    key={link.name}
-                                    href={link.href}
-                                    onClick={() => setMobileOpen(false)}
-                                    className={`block px-4 py-3 text-sm font-medium rounded-lg mx-2 mt-1 ${darkMode ? 'text-slate-300 hover:bg-slate-700' : 'text-slate-600 hover:bg-slate-100'
-                                        }`}
-                                >
-                                    {link.name}
-                                </a>
-                            ))}
+                            {navLinks.map((link) => {
+                                const isActive = pathname === link.to;
+                                return (
+                                    <Link
+                                        key={link.name}
+                                        to={link.to}
+                                        onClick={() => setMobileOpen(false)}
+                                        className={`block px-4 py-3 text-sm font-medium rounded-lg mx-2 mt-1 ${isActive
+                                            ? 'bg-blue-500/15 text-blue-500'
+                                            : darkMode ? 'text-slate-300 hover:bg-slate-700' : 'text-slate-600 hover:bg-slate-100'
+                                            }`}
+                                    >
+                                        {link.name}
+                                    </Link>
+                                );
+                            })}
                             {/* Mobile AI Chatbot Button */}
                             <button
                                 onClick={() => { setChatOpen(!chatOpen); setMobileOpen(false); }}

@@ -1,4 +1,5 @@
 import { motion } from 'framer-motion';
+import { Link } from '../utils/router';
 
 const fadeUp = {
     hidden: { opacity: 0, y: 30 },
@@ -87,15 +88,15 @@ export default function Hero({ darkMode }) {
                             custom={3}
                             className="flex flex-wrap gap-4"
                         >
-                            <a
-                                href="#booking"
+                            <Link
+                                to="/booking"
                                 className="flex items-center gap-2 px-7 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-blue-700 text-white font-semibold text-sm shadow-xl shadow-blue-600/30 hover:shadow-blue-600/50 hover:scale-105 transition-all duration-300"
                             >
                                 Book Appointment
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" /></svg>
-                            </a>
-                            <a
-                                href="#dashboard"
+                            </Link>
+                            <Link
+                                to="/dashboard"
                                 className={`flex items-center gap-2 px-7 py-3.5 rounded-xl font-semibold text-sm border transition-all duration-300 hover:scale-105 ${darkMode
                                         ? 'border-slate-600 text-slate-300 hover:border-blue-500 hover:text-blue-400 bg-slate-800/50'
                                         : 'border-slate-300 text-slate-700 hover:border-blue-400 hover:text-blue-600 bg-white/80'
@@ -103,7 +104,7 @@ export default function Hero({ darkMode }) {
                             >
                                 Explore Dashboard
                                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" /></svg>
-                            </a>
+                            </Link>
                         </motion.div>
 
                         {/* Stats bar */}

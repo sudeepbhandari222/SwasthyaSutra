@@ -1,8 +1,30 @@
+import { Link } from '../utils/router';
+
 const links = {
-    Platform: ['Dashboard', 'Health Pulse', 'Smart Devices', 'Appointments'],
-    Services: ['AI Diagnostics', 'Doctor Directory', 'Emergency Care', 'Teleconsult'],
-    Company: ['About Us', 'Careers', 'Press', 'Contact'],
-    Legal: ['Privacy Policy', 'Terms of Use', 'HIPAA Compliance', 'Cookie Policy'],
+    Platform: [
+        { label: 'Dashboard', to: '/dashboard' },
+        { label: 'Health Pulse', to: '/health-pulse' },
+        { label: 'Smart Devices', to: '/devices' },
+        { label: 'Appointments', to: '/booking' },
+    ],
+    Services: [
+        { label: 'Hospital Community', to: '/community' },
+        { label: 'AI Diagnostics', to: '/health-pulse' },
+        { label: 'Doctor Directory', to: '/booking' },
+        { label: 'Emergency Care', to: '/' },
+    ],
+    Company: [
+        { label: 'Home', to: '/' },
+        { label: 'Community Hub', to: '/community' },
+        { label: 'Contact', to: '/contact' },
+        { label: 'Support', to: '/contact' },
+    ],
+    Legal: [
+        { label: 'Privacy Policy', to: null },
+        { label: 'Terms of Use', to: null },
+        { label: 'HIPAA Compliance', to: null },
+        { label: 'Cookie Policy', to: null },
+    ],
 };
 
 export default function Footer({ darkMode }) {
@@ -38,10 +60,16 @@ export default function Footer({ darkMode }) {
                             <h4 className="text-white font-semibold text-sm mb-4">{group}</h4>
                             <ul className="space-y-2.5">
                                 {items.map((item) => (
-                                    <li key={item}>
-                                        <a href="#" className="text-slate-400 hover:text-white text-sm transition-colors duration-150">
-                                            {item}
-                                        </a>
+                                    <li key={item.label}>
+                                        {item.to ? (
+                                            <Link to={item.to} className="text-slate-400 hover:text-white text-sm transition-colors duration-150">
+                                                {item.label}
+                                            </Link>
+                                        ) : (
+                                            <a href="#" className="text-slate-400 hover:text-white text-sm transition-colors duration-150">
+                                                {item.label}
+                                            </a>
+                                        )}
                                     </li>
                                 ))}
                             </ul>

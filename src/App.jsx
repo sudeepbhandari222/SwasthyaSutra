@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
-import { AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
+import { useRouter } from './utils/router';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Stats from './components/Stats';
@@ -7,9 +8,9 @@ import DoctorDirectory from './components/DoctorDirectory';
 import Appointment from './components/Appointment';
 import Dashboard from './components/Dashboard';
 import SmartDevices from './components/SmartDevices';
-import Emergency from './components/Emergency';
+import Emergency, { FloatingAIButton } from './components/Emergency';
 import AIInsights from './components/AIInsights';
-import Articles from './components/Articles';
+import HospitalCommunity from './components/HospitalCommunity';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import SanjeevanAIChat from './components/SanjeevanAIChat';
@@ -17,6 +18,7 @@ import AuthModal from './components/AuthModal';
 import Preloader from './components/Preloader';
 
 export default function App() {
+  const { pathname } = useRouter();
   const [darkMode, setDarkMode] = useState(() => {
     const saved = localStorage.getItem('swasthya-dark-mode');
     if (saved !== null) return saved === 'true';
@@ -44,13 +46,64 @@ export default function App() {
     }
   }, [darkMode]);
 
+  const renderPage = () => {
+    switch (pathname) {
+      case '/dashboard':
+        return (
+          <div className="pt-16">
+            <Dashboard darkMode={darkMode} />
+          </div>
+        );
+      case '/health-pulse':
+        return (
+          <div className="pt-16">
+            <AIInsights darkMode={darkMode} />
+          </div>
+        );
+      case '/devices':
+        return (
+          <div className="pt-16">
+            <SmartDevices darkMode={darkMode} />
+          </div>
+        );
+      case '/booking':
+        return (
+          <div className="pt-16">
+            <DoctorDirectory darkMode={darkMode} />
+            <Appointment darkMode={darkMode} />
+          </div>
+        );
+      case '/community':
+        return (
+          <div className="pt-16">
+            <HospitalCommunity darkMode={darkMode} />
+          </div>
+        );
+      case '/contact':
+        return (
+          <div className="pt-16">
+            <Contact darkMode={darkMode} />
+          </div>
+        );
+      case '/':
+      default:
+        return (
+          <>
+            <Hero darkMode={darkMode} />
+            <Stats darkMode={darkMode} />
+            <Emergency darkMode={darkMode} />
+          </>
+        );
+    }
+  };
+
   return (
     <div className={`min-h-screen transition-colors duration-300 ${darkMode ? 'bg-[#0a0f1e] text-slate-100' : 'bg-white text-slate-900'}`}>
       <AnimatePresence mode="wait">
         {loading ? (
           <Preloader key="loader" darkMode={darkMode} />
         ) : (
-          <div key="content">
+          <div key="content" className="min-h-screen flex flex-col">
             <Navbar
               darkMode={darkMode}
               setDarkMode={setDarkMode}
@@ -58,17 +111,21 @@ export default function App() {
               setChatOpen={setChatOpen}
               setAuthOpen={setAuthOpen}
             />
-            <Hero darkMode={darkMode} />
-            <Stats darkMode={darkMode} />
-            <DoctorDirectory darkMode={darkMode} />
-            <Appointment darkMode={darkMode} />
-            <Dashboard darkMode={darkMode} />
-            <SmartDevices darkMode={darkMode} />
-            <AIInsights darkMode={darkMode} />
-            <Articles darkMode={darkMode} />
-            <Contact darkMode={darkMode} />
-            <Emergency darkMode={darkMode} setChatOpen={setChatOpen} />
+            <main className="flex-1">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={pathname}
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  exit={{ opacity: 0 }}
+                  transition={{ duration: 0.22 }}
+                >
+                  {renderPage()}
+                </motion.div>
+              </AnimatePresence>
+            </main>
             <Footer darkMode={darkMode} />
+            <FloatingAIButton setChatOpen={setChatOpen} />
             <SanjeevanAIChat darkMode={darkMode} chatOpen={chatOpen} setChatOpen={setChatOpen} />
             <AuthModal darkMode={darkMode} isOpen={authOpen} onClose={() => setAuthOpen(false)} />
           </div>

@@ -2,7 +2,7 @@ import { Link } from '../utils/router';
 
 const links = {
     Platform: [
-        { label: 'Dashboard', to: '/dashboard' },
+        { label: 'Health Hub', to: '/dashboard' },
         { label: 'Health Pulse', to: '/health-pulse' },
         { label: 'Smart Devices', to: '/devices' },
         { label: 'Appointments', to: '/booking' },

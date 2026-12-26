@@ -5,9 +5,7 @@ import { Link, useRouter } from '../utils/router';
 
 const navLinks = [
     { name: 'Home', to: '/' },
-    { name: 'Dashboard', to: '/dashboard' },
-    { name: 'Health Pulse', to: '/health-pulse' },
-    { name: 'Devices', to: '/devices' },
+    { name: 'Health Hub', to: '/dashboard', match: ['/dashboard', '/health-pulse', '/devices'] },
     { name: 'Booking', to: '/booking' },
     { name: 'Community', to: '/community' },
     { name: 'Contact Us', to: '/contact' },
@@ -54,7 +52,9 @@ export default function Navbar({ darkMode, setDarkMode, chatOpen, setChatOpen, s
                     {/* Desktop Nav */}
                     <nav className="hidden lg:flex items-center gap-1">
                         {navLinks.map((link) => {
-                            const isActive = pathname === link.to;
+                            const isActive = link.match
+                                ? link.match.includes(pathname)
+                                : pathname === link.to;
                             return (
                                 <Link
                                     key={link.name}
@@ -147,7 +147,9 @@ export default function Navbar({ darkMode, setDarkMode, chatOpen, setChatOpen, s
                             className={`lg:hidden border-t pb-4 ${darkMode ? 'border-slate-700' : 'border-slate-200'}`}
                         >
                             {navLinks.map((link) => {
-                                const isActive = pathname === link.to;
+                                const isActive = link.match
+                                    ? link.match.includes(pathname)
+                                    : pathname === link.to;
                                 return (
                                     <Link
                                         key={link.name}

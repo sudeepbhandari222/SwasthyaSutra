@@ -6,10 +6,8 @@ import Hero from './components/Hero';
 import Stats from './components/Stats';
 import DoctorDirectory from './components/DoctorDirectory';
 import Appointment from './components/Appointment';
-import Dashboard from './components/Dashboard';
-import SmartDevices from './components/SmartDevices';
+import HealthHub from './components/HealthHub';
 import Emergency, { FloatingAIButton } from './components/Emergency';
-import AIInsights from './components/AIInsights';
 import HospitalCommunity from './components/HospitalCommunity';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
@@ -51,19 +49,19 @@ export default function App() {
       case '/dashboard':
         return (
           <div className="pt-16">
-            <Dashboard darkMode={darkMode} />
+            <HealthHub darkMode={darkMode} initialView="all" />
           </div>
         );
       case '/health-pulse':
         return (
           <div className="pt-16">
-            <AIInsights darkMode={darkMode} />
+            <HealthHub darkMode={darkMode} initialView="pulse" />
           </div>
         );
       case '/devices':
         return (
           <div className="pt-16">
-            <SmartDevices darkMode={darkMode} />
+            <HealthHub darkMode={darkMode} initialView="devices" />
           </div>
         );
       case '/booking':
